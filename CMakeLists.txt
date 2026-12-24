@@ -13,6 +13,8 @@ add_subdirectory(lib/rtmidi)
 add_executable(midi-project
     src/main.cpp
 )
+target_compile_options(midi-project PRIVATE -fexperimental-library)
+target_link_options(midi-project PRIVATE -fexperimental-library)
 target_include_directories(midi-project PRIVATE include)
 
 # Link RtMidi
