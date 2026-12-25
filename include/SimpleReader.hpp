@@ -71,7 +71,7 @@ public:
             std::string test = _decode_bytes(mesg->bytes);
             std::cout << "Number of bytes: " << mesg->nBytes
                 << "\t" << test << std::endl;
-            std::this_thread::sleep_for(100ms);
+            std::this_thread::sleep_for(10ms);
         }
     };
 };
