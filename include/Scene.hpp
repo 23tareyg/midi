@@ -10,7 +10,7 @@ static std::int16_t DRIFT_UPDATE_FREQ = 200;
 
 class Scene {
 private:
-    std::vector<Snowflake> flakes_;
+    std::vector<Snowflake>& flakes_;
     std::random_device rd_;
     std::mt19937 gen_;
 
@@ -25,8 +25,8 @@ private:
 
 
 public:
-    Scene(std::int16_t scene_h, std::int16_t scene_w, std::int16_t fps)
-        : scene_h_(scene_h), scene_w_(scene_w), fps_(fps), rd_{}, gen_{rd_()}
+    Scene(std::vector<Snowflake>& flakes, std::int16_t scene_h, std::int16_t scene_w, std::int16_t fps)
+        : flakes_(flakes), scene_h_(scene_h), scene_w_(scene_w), fps_(fps), rd_{}, gen_{rd_()}
     { 
     }
 

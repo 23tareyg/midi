@@ -21,7 +21,7 @@ private:
     bool dead_ = false;
 public:
     Snowflake(float posx, float posy, float velx, float vely,
-    int size, std::int8_t opacity, std::int8_t driftx, std::int8_t sdx)
+    int size, std::int16_t opacity, std::int16_t driftx, std::int16_t sdx)
         : posx_(posx), posy_(posy), velx_(velx), vely_(vely),
           size_(size), opacity_(opacity), driftx_(driftx), sdx_(sdx)
     { }
@@ -50,6 +50,7 @@ public:
 
     std::int16_t get_posx() { return std::lround(posx_); }
     std::int16_t get_posy() { return std::lround(posy_); }
+    int get_size() { return size_; }
     std::int16_t get_driftx() { return driftx_; }
     std::int16_t get_sdx() { return sdx_; }
 
