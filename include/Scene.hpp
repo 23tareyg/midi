@@ -6,7 +6,7 @@
 
 #include "Snowflake.hpp"
 
-static std::int16_t DRIFT_UPDATE_FREQ = 200;
+static std::int16_t DRIFT_UPDATE_FREQ = 20;
 
 class Scene {
 private:
@@ -36,6 +36,7 @@ public:
                 // purposeful narrowing conversion
                 std::normal_distribution<double> dist(flake.get_driftx(), flake.get_sdx());
 
+                // TODO: fix update rule so drift is better
                 flake.update_velx(
                     static_cast<std::int16_t>(std::lround(dist(gen_)))
                 );
@@ -46,8 +47,8 @@ public:
             std::int16_t new_x { flake.update_x(fps_) };
             std::int16_t new_y { flake.update_y(fps_) };
 
-            if (new_x > scene_w_ || new_x < 0 
-                || new_y > scene_h_ || new_y < 0)
+            if (new_x > scene_w_ * 1.5 || new_x < scene_w_ * -0.5 
+                || new_y > scene_h_ * 1.5 || new_y < scene_h_ * -0.5)
             {
                 flake.kill();    
             }

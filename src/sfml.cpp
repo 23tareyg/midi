@@ -8,8 +8,8 @@
 #include "Scene.hpp"
 
 static int FPS = 60;
-static unsigned int WIDTH = 800;
-static unsigned int HEIGHT = 600;
+static unsigned int WIDTH = 1600;
+static unsigned int HEIGHT = 1200;
 
 void draw_each(sf::RenderWindow& window, std::vector<Snowflake>& flakes) {
     for (auto& flake : flakes) {
@@ -49,15 +49,14 @@ int main()
     );
 
     std::vector<Snowflake> flakes {};
-    Spawner spawner1(flakes, 50, 50, 50, 50, 10);
-    Spawner spawner2(flakes, 150, 50, 50, 50, 10);
+    std::mutex flakes_mtx;
 
-    /*
+    Spawner spawner1(flakes, flakes_mtx, WIDTH/2, -100, WIDTH, 180, WIDTH/8);
+    Spawner spawner2(flakes, flakes_mtx, 150, 50, 50, 50, 10);
+
     std::jthread t1(spawn_few, std::ref(spawner1), 10);
-    std::jthread t2(spawn_few, std::ref(spawner2), 10);
-    */
+    //std::jthread t2(spawn_few, std::ref(spawner2), 10);
 
-    spawn_few(spawner1, 10);
 
     Scene scene(flakes, HEIGHT, WIDTH, FPS);
 
