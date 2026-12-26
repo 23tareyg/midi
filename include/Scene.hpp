@@ -54,5 +54,9 @@ public:
 
             iteration_++;
         }
+
+        std::erase_if(flakes_, [&](const Snowflake& flake) {
+            return flake.get_dead();
+        });
     }
 };

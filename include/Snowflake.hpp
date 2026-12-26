@@ -48,10 +48,11 @@ public:
 
     void kill() { dead_ = true; }
 
-    std::int16_t get_posx() { return std::lround(posx_); }
-    std::int16_t get_posy() { return std::lround(posy_); }
-    int get_size() { return size_; }
-    std::int16_t get_driftx() { return driftx_; }
-    std::int16_t get_sdx() { return sdx_; }
+    std::int16_t get_posx() const { return std::lround(posx_); }
+    std::int16_t get_posy() const { return std::lround(posy_); }
+    int get_size() const { return size_; }
+    std::int16_t get_driftx() const { return driftx_; }
+    std::int16_t get_sdx() const { return sdx_; }
+    bool get_dead() const { return dead_; }
 
 };
